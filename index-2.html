@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Standard — Hobby to Money</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#111;color:#111}
+.app{max-width:430px;min-height:100vh;margin:auto;background:#fffaf4;overflow:hidden}
+.screen{display:none;min-height:100vh;padding:24px 20px 90px}
+.screen.active{display:block}
+.dark{background:linear-gradient(160deg,#080808,#1d1605);color:white}
+.logo{font-weight:900;letter-spacing:1px;text-align:center;color:#f5b51b;font-size:22px}
+.star{font-size:70px;text-align:center;margin:40px 0 5px}
+h1{font-size:38px;line-height:1.02;margin:10px 0 15px}.dark h1{color:#fff}
+h2{font-size:28px;margin:10px 0}.gold{color:#e6a900}
+p{font-size:16px;line-height:1.45;color:#555}.dark p{color:#ddd}
+.hero{text-align:center;margin-top:55px}.hero p{max-width:330px;margin:0 auto 28px}
+button{border:0;border-radius:18px;padding:16px 20px;font-weight:800;font-size:16px;cursor:pointer}
+.primary{background:#f5b51b;color:#111;width:100%}
+.secondary{background:#111;color:#fff;width:100%;margin-top:12px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.back{background:#f5b51b;border-radius:50%;width:42px;height:42px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.hobby{background:white;border:1px solid #eadcc9;border-radius:18px;padding:14px 7px;text-align:center;font-weight:700;min-height:100px;cursor:pointer}
+.hobby span{display:block;font-size:32px;margin-bottom:7px}.hobby.selected{outline:3px solid #f5b51b}
+.quiz-card,.path,.stat,.lesson{background:white;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #0000000d}
+.progress{height:9px;background:#eadfce;border-radius:10px;overflow:hidden}.progress i{display:block;height:100%;width:38%;background:#f5b51b}
+.choice{display:block;width:100%;text-align:left;background:white;border:1px solid #e4d7c5;margin:10px 0;padding:15px;border-radius:15px}
+.choice.selected{border:2px solid #7b3fc6;background:#f6effd}
+.path{background:linear-gradient(135deg,#6e35a8,#c34d8c);color:white}.path p{color:white}
+.steps{display:flex;justify-content:space-between;text-align:center;margin:18px 0}.steps div{font-size:12px;font-weight:700}.steps b{display:block;font-size:25px;margin-bottom:5px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:430px;width:100%;background:#111;color:#fff;display:flex;justify-content:space-around;padding:13px 5px;z-index:5}
+.nav button{background:none;color:#fff;padding:5px;font-size:12px}.nav .on{color:#f5b51b}
+.welcome-note{margin-top:35px;text-align:center;font-size:13px;color:#aaa}
+.pill{display:inline-block;background:#f5b51b;padding:7px 12px;border-radius:20px;font-weight:800;font-size:12px}
+input,textarea{font-family:Arial,sans-serif}
+textarea{resize:vertical;min-height:110px}
+.small-btn{padding:10px 14px;border-radius:12px;font-size:13px}
+.notice{background:#fff4cf;border-left:5px solid #f5b51b;padding:12px;border-radius:12px;margin:12px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="welcome" class="screen dark active">
+  <div class="logo">⭐ GOLD STANDARD</div>
+  <div class="hero">
+    <div style="display:inline-block;background:#f5b51b;color:#111;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.5px">HOBBY TO MONEY</div>
+    <div class="star">⭐</div>
+    <h1>Welcome,<br><span class="gold">Chomies!</span> 👋</h1>
+    <div class="pill">WELCOME TO HOBBY TO MONEY</div>
+    <p>Your hobby could become your next opportunity. Learn, create and grow — step by step.</p>
+    <div style="display:flex;gap:8px;justify-content:center;margin:18px 0 24px;font-size:12px;font-weight:800;color:#ddd"><span>🇿🇦 SA</span><span>•</span><span>🇳🇦 NAMIBIA</span><span>•</span><span>13–30</span></div>
+    <button class="primary" onclick="show('hobbies')">Start My Journey 🚀</button>
+    <button class="secondary" onclick="show('hobbies')">I Already Have an Account</button>
+    <div class="welcome-note">Beginner friendly · Learn safely · Build step by step<br><br><b style="color:#f5b51b">DREAM IT. LEARN IT. EARN IT. ⭐</b></div>
+  </div>
+</section>
+
+<section id="hobbies" class="screen">
+  <div class="top"><button class="back" onclick="show('welcome')">←</button><div class="logo">⭐ GOLD STANDARD</div><button class="small-btn" onclick="showHelp()">?</button></div>
+  <h2>What's Your <span class="gold">Hobby, Chomie?</span> ✨</h2>
+  <p>Choose what you love doing. We'll help you explore how it could become a money-making skill.</p>
+  <div class="grid">
+    <div class="hobby" onclick="selectHobby(this,'Art & Design')">🎨<span>Art & Design</span></div>
+    <div class="hobby" onclick="selectHobby(this,'Photography')">📸<span>Photography</span></div>
+    <div class="hobby" onclick="selectHobby(this,'Baking')">🧁<span>Baking</span></div>
+    <div class="hobby" onclick="selectHobby(this,'Hair & Beauty')">💇<span>Hair & Beauty</span></div>
+    <div class="hobby" onclick="selectHobby(this,'Gaming')">🎮<span>Gaming</span></div>
+    <div class="hobby" onclick="selectHobby(this,'Fashion')">👗<span>Fashion</span></div>
+    <div class="hobby" onclick="selectHobby(this,'Writing')">✍️<span>Writing</span></div>
+    <div class="hobby" onclick="selectHobby(this,'Crafts')">🧶<span>Crafts</span></div>
+    <div class="hobby" onclick="selectHobby(this,'Tutoring')">📚<span>Tutoring</span></div>
+    <div class="hobby" onclick="selectHobby(this,'Content')">📱<span>Content</span></div>
+    <div class="hobby" onclick="selectHobby(this,'Music')">🎵<span>Music</span></div>
+    <div class="hobby" onclick="selectHobby(this,'Something else')">💡<span>Something else</span></div>
+  </div>
+  <button class="secondary" onclick="show('quiz')">Not sure? Take the Quick Quiz ✨</button>
+  <button class="primary" style="margin-top:12px" onclick="continueFromHobbies()">Continue →</button>
+</section>
+
+<section id="quiz" class="screen">
+  <div class="top"><button class="back" onclick="show('hobbies')">←</button><span class="pill">HOBBY QUIZ</span><span id="quizCount">1/3</span></div>
+  <div class="progress"><i id="quizProgress" style="width:33%"></i></div>
+  <div class="quiz-card">
+    <h2 id="quizQuestion">What do you enjoy doing the most? ⭐</h2>
+    <p id="quizHint">Pick the answer that feels most like you.</p>
+    <div id="quizChoices"></div>
+  </div>
+  <button class="primary" onclick="nextQuiz()">Next →</button>
+</section>
+
+<section id="path" class="screen">
+  <div class="top"><button class="back" onclick="show('hobbies')">←</button><span>⭐</span><button class="small-btn" onclick="savePath()">♡</button></div>
+  <h1>Your Personalized<br><span class="gold">Money Path</span> is Ready! 🎉</h1>
+  <div class="path">
+    <span class="pill">YOUR PATH</span>
+    <h2 id="pathTitle">Creative Boss 👑</h2>
+    <p id="pathText">You love creativity and have potential to build a brand, create products or offer services.</p>
+    <div class="steps">
+      <div><b>📖</b>Learn</div><div>→</div><div><b>✏️</b>Create</div><div>→</div><div><b>💰</b>Sell</div><div>→</div><div><b>🚀</b>Grow</div>
+    </div>
+  </div>
+  <div class="lesson"><b>Perfect for you</b><p id="perfectFor">🎨 Art & Design · 📱 Content Creation · 🛍️ Small Business</p></div>
+  <button class="primary" onclick="show('business');resetBusiness()">Start My Path →</button>
+</section>
+
+<section id="business" class="screen">
+  <div class="top"><button class="back" onclick="show('path')">←</button><div class="logo">⭐ GOLD STANDARD</div><span id="bizStep">1/5</span></div>
+  <div class="progress"><i id="bizProgress" style="width:20%"></i></div>
+  <span class="pill">START YOUR HOBBY BUSINESS</span>
+  <h1 style="font-size:32px">Let's build your idea, <span class="gold">Chomie! 💛</span></h1>
+  <p>We'll take it one small step at a time. No experience needed.</p>
+
+  <div id="biz1" class="quiz-card">
+    <h2>1. What do you want to offer? ✨</h2>
+    <p>Choose the closest match.</p>
+    <button class="choice" onclick="bizPick(this,'Creative service')">🎨 A creative service</button>
+    <button class="choice" onclick="bizPick(this,'Physical product')">🛍️ A physical product</button>
+    <button class="choice" onclick="bizPick(this,'Digital product')">💻 A digital product</button>
+    <button class="choice" onclick="bizPick(this,'Teaching or tutoring')">📚 Teaching or tutoring</button>
+    <button class="primary" onclick="bizNext(2)" style="margin-top:8px">Next →</button>
+  </div>
+
+  <div id="biz2" class="quiz-card" style="display:none">
+    <h2>2. Give your idea a name 🏷️</h2>
+    <p>It can be simple. You can change it later.</p>
+    <input id="bizName" placeholder="e.g. Petunia's Creative Corner" style="width:100%;padding:16px;border:1px solid #e1d4c3;border-radius:15px;font-size:16px">
+    <button class="primary" onclick="bizNext(3)" style="margin-top:15px">Next →</button>
+  </div>
+
+  <div id="biz3" class="quiz-card" style="display:none">
+    <h2>3. Choose your currency 💰</h2>
+    <button class="choice" onclick="currencyPick(this,'ZAR')">🇿🇦 South Africa — ZAR (R)</button>
+    <button class="choice" onclick="currencyPick(this,'NAD')">🇳🇦 Namibia — NAD (N$)</button>
+    <button class="primary" onclick="bizNext(4)" style="margin-top:8px">Next →</button>
+  </div>
+
+  <div id="biz4" class="quiz-card" style="display:none">
+    <h2>4. Pick a starter price 💵</h2>
+    <p>Start with a simple price you can explain clearly. You can change it anytime.</p>
+    <div style="display:flex;gap:10px">
+      <span id="currencySymbol" class="pill" style="align-self:center">R</span>
+      <input id="bizPrice" type="number" min="0" placeholder="50" style="flex:1;padding:16px;border:1px solid #e1d4c3;border-radius:15px;font-size:18px">
+    </div>
+    <button class="primary" onclick="bizNext(5)" style="margin-top:15px">Create My Plan →</button>
+  </div>
+
+  <div id="biz5" class="quiz-card" style="display:none">
+    <span class="pill">🎉 BUSINESS READY</span>
+    <h2 id="bizTitle">Your hobby has a plan!</h2>
+    <p id="bizSummary"></p>
+    <div class="lesson">
+      <b>⭐ Your first 3 actions</b>
+      <p>1. Make one simple example of your offer.</p>
+      <p>2. Show it to a trusted person and ask for feedback.</p>
+      <p>3. Write down your next small step.</p>
+    </div>
+    <button class="primary" onclick="show('home');updateDashboard()">Go to My Dashboard 🚀</button>
+  </div>
+</section>
+
+<section id="product" class="screen">
+  <div class="top"><button class="back" onclick="show('home')">←</button><span class="pill">CREATE</span><span>1/4</span></div>
+  <div class="progress"><i id="productProgress" style="width:25%"></i></div>
+  <div id="prod1" class="quiz-card">
+    <h2>Create Your First Product/Service ⭐</h2>
+    <p>Let's turn your skill into one simple offer people can understand.</p>
+    <input id="prodOffer" placeholder="What are you offering?" style="width:100%;padding:16px;border:1px solid #e1d4c3;border-radius:15px;font-size:16px">
+    <button class="primary" onclick="productNext(2)" style="margin-top:15px">Next →</button>
+  </div>
+  <div id="prod2" class="quiz-card" style="display:none">
+    <h2>Who is it for? 👥</h2>
+    <p>Choose or write the type of person you want to help.</p>
+    <button class="choice" onclick="prodAudience(this,'Friends & family')">👨‍👩‍👧 Friends & family</button>
+    <button class="choice" onclick="prodAudience(this,'Students')">🎓 Students</button>
+    <button class="choice" onclick="prodAudience(this,'Local customers')">🏪 Local customers</button>
+    <button class="choice" onclick="prodAudience(this,'Online customers')">🌍 Online customers</button>
+    <button class="primary" onclick="productNext(3)">Next →</button>
+  </div>
+  <div id="prod3" class="quiz-card" style="display:none">
+    <h2>Describe your offer ✍️</h2>
+    <p>Write one or two sentences explaining what someone gets.</p>
+    <textarea id="prodDesc" placeholder="Example: I create simple custom designs for people who want something made just for them." style="width:100%;padding:16px;border:1px solid #e1d4c3;border-radius:15px;font-size:16px"></textarea>
+    <button class="primary" onclick="productNext(4)" style="margin-top:15px">Build My Offer →</button>
+  </div>
+  <div id="prod4" class="quiz-card" style="display:none">
+    <span class="pill">🎉 OFFER READY</span>
+    <h2 id="offerTitle">Your offer is ready!</h2>
+    <div class="notice">⭐ Start small: test your idea with people you trust and improve it from their feedback.</div>
+    <p><b>For:</b> <span id="offerAudience"></span></p>
+    <p><b>Offer:</b> <span id="offerDescription"></span></p>
+    <button class="primary" onclick="show('home');updateDashboard()">Save & Return to Dashboard →</button>
+  </div>
+</section>
+
+<section id="community" class="screen">
+  <div class="top"><button class="back" onclick="show('home')">←</button><div class="logo">⭐ GOLD STANDARD</div><span>👥</span></div>
+  <h1 style="font-size:32px">Community 🤝</h1>
+  <p>Learn from other Chomies and celebrate small wins.</p>
+  <div class="lesson"><b>⭐ Community tip</b><p>Share progress, ask questions and encourage others. Keep personal information private and be respectful.</p></div>
+  <div class="lesson"><b>🎯 Weekly challenge</b><p>Write one sentence describing what you can offer using your hobby.</p><button class="primary" onclick="completeChallenge()">Complete Challenge</button></div>
+  <div class="lesson"><b>🏆 Your progress</b><p id="communityStatus">Your challenge is waiting for you.</p></div>
+</section>
+
+<section id="profile" class="screen">
+  <div class="top"><button class="back" onclick="show('home')">←</button><div class="logo">⭐ GOLD STANDARD</div><span>◯</span></div>
+  <h1 style="font-size:32px">My Profile 👋</h1>
+  <div class="lesson">
+    <span class="pill">LEVEL 1</span>
+    <h2>Rising Star ⭐</h2>
+    <p><b>Hobby:</b> <span id="profileHobby">Not selected yet</span></p>
+    <p><b>Business:</b> <span id="profileBusiness">Not created yet</span></p>
+    <p><b>Offer:</b> <span id="profileOffer">Not created yet</span></p>
+  </div>
+  <button class="secondary" onclick="clearProgress()">Reset My Progress</button>
+</section>
+
+<section id="home" class="screen dark">
+  <div class="top"><button class="small-btn" onclick="showMenu()">☰</button><div class="logo">⭐ GOLD STANDARD</div><button class="small-btn" onclick="showNotifications()">🔔</button></div>
+  <p>Hey Chomie! 👋</p><h2>Let's turn your hobby into your future.</h2>
+  <div class="quiz-card" style="color:#111"><span class="pill">LEVEL 1</span><h2>Rising Star ⭐</h2><div class="progress"><i id="dashProgress" style="width:55%"></i></div><p id="xpText">350 / 600 XP</p></div>
+  <div class="lesson" style="color:#111"><span class="pill">NEXT UP</span><h2>Create Your First Product/Service</h2><p>Learn how to turn your skill into something people can value.</p><button class="primary" onclick="show('product')">Continue →</button></div>
+  <div class="lesson" style="color:#111"><b>Share Gold Standard 📲</b><p>Invite a Chomie to start their Hobby-to-Money journey.</p><button class="secondary" onclick="shareApp()">Share the app ⭐</button></div>
+  <div class="lesson" style="color:#111"><b>Today's Mini Task 🎯</b><p>Write down 3 things you could offer people using your hobby.</p><button class="primary" onclick="miniTask()">Complete Mini Task ✓</button></div>
+</section>
+
+<div id="nav" class="nav" style="display:none">
+  <button id="navHome" class="on" onclick="show('home')">⌂<br>Home</button>
+  <button onclick="show('path')">📖<br>Learn</button>
+  <button onclick="show('hobbies')">⌕<br>Discover</button>
+  <button onclick="show('community')">👥<br>Community</button>
+  <button onclick="show('profile');updateProfile()">◯<br>Profile</button>
+</div>
+</div>
+
+<script>
+let appData = {
+  hobby:'',
+  offer:'',
+  name:'',
+  currency:'ZAR',
+  price:'',
+  product:'',
+  audience:'',
+  description:'',
+  challenge:false,
+  miniTask:false,
+  pathSaved:false
+};
+
+try {
+  const saved = localStorage.getItem('goldStandardData');
+  if(saved) appData = {...appData,...JSON.parse(saved)};
+} catch(e){}
+
+function saveData(){
+  try{localStorage.setItem('goldStandardData',JSON.stringify(appData));}catch(e){}
+}
+
+function show(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  target.classList.add('active');
+  document.getElementById('nav').style.display=id==='home'?'flex':'none';
+  updateNav(id);
+  window.scrollTo(0,0);
+}
+
+function updateNav(id){
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
+  if(id==='home')document.getElementById('navHome').classList.add('on');
+}
+
+function showHelp(){
+  alert('Choose a hobby, take the quiz if you are unsure, then follow your Money Path. You can change your choices anytime.');
+}
+
+function selectHobby(el,value){
+  document.querySelectorAll('.hobby').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  appData.hobby=value;
+  saveData();
+}
+
+function continueFromHobbies(){
+  if(!appData.hobby){
+    alert('Choose a hobby first, or take the Quick Quiz.');
+    return;
+  }
+  buildPath();
+  show('path');
+}
+
+const quizQuestions=[
+  {
+    q:'What do you enjoy doing the most? ⭐',
+    h:'Pick the answer that feels most like you.',
+    a:['🎨 Creating or designing things','🤝 Helping or teaching others','🔨 Making or building things','😂 Entertaining people','📈 Selling or business']
+  },
+  {
+    q:'What would you rather make? ✨',
+    h:'Choose the closest match.',
+    a:['🎨 Something creative','📚 Something educational','🛍️ Something people can buy','📱 Something people can view online','💡 A useful service']
+  },
+  {
+    q:'How would you like to work? 🚀',
+    h:'There is no wrong answer.',
+    a:['🏠 Mostly from home','🌍 Online with people','🤝 Face-to-face with customers','👥 With a small team','⭐ A mix of everything']
+  }
+];
+let quizIndex=0;
+
+function startQuiz(){
+  quizIndex=0;
+  renderQuiz();
+}
+function renderQuiz(){
+  const q=quizQuestions[quizIndex];
+  document.getElementById('quizQuestion').textContent=q.q;
+  document.getElementById('quizHint').textContent=q.h;
+  document.getElementById('quizCount').textContent=(quizIndex+1)+'/3';
+  document.getElementById('quizProgress').style.width=((quizIndex+1)/3*100)+'%';
+  document.getElementById('quizChoices').innerHTML=q.a.map((x,i)=>
+    '<button class="choice" onclick="quizPick(this,'+i+')">'+x+'</button>'
+  ).join('');
+}
+let quizChoice='';
+function quizPick(el,i){
+  document.querySelectorAll('#quizChoices .choice').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  quizChoice=el.textContent;
+}
+function nextQuiz(){
+  if(!quizChoice){
+    alert('Choose an answer first.');
+    return;
+  }
+  if(quizIndex<2){
+    quizIndex++;
+    quizChoice='';
+    renderQuiz();
+  }else{
+    if(quizChoice.includes('Helping')||quizChoice.includes('educational'))appData.hobby='Tutoring';
+    else if(quizChoice.includes('Selling')||quizChoice.includes('buy'))appData.hobby='Small Business';
+    else if(quizChoice.includes('online')||quizChoice.includes('view'))appData.hobby='Content';
+    else appData.hobby='Art & Design';
+    saveData();
+    buildPath();
+    show('path');
+  }
+}
+
+function buildPath(){
+  const h=appData.hobby||'Art & Design';
+  let title='Creative Boss 👑';
+  let text='You love creativity and have potential to build a brand, create products or offer services.';
+  let perfect='🎨 Art & Design · 📱 Content Creation · 🛍️ Small Business';
+  if(h==='Tutoring'){
+    title='Knowledge Boss 📚';
+    text='You can turn what you know into a helpful teaching or tutoring service.';
+    perfect='📚 Tutoring · 📝 Study Help · 🎓 Educational Content';
+  }else if(h==='Content'){
+    title='Content Boss 📱';
+    text='Your creativity can become useful content, a personal brand or a digital service.';
+    perfect='📱 Content · 🎥 Video · ✍️ Writing';
+  }else if(h==='Baking'){
+    title='Baking Boss 🧁';
+    text='You can explore simple baked products, custom orders and creative food ideas.';
+    perfect='🧁 Baking · 🎁 Custom Treats · 📸 Food Content';
+  }else if(h==='Fashion'){
+    title='Style Boss 👗';
+    text='Your eye for style can become a creative service, product or content idea.';
+    perfect='👗 Fashion · 🎨 Design · 📱 Content';
+  }
+  document.getElementById('pathTitle').textContent=title;
+  document.getElementById('pathText').textContent=text;
+  document.getElementById('perfectFor').textContent=perfect;
+}
+
+function savePath(){
+  appData.pathSaved=true;
+  saveData();
+  alert('Your Money Path has been saved ⭐');
+}
+
+let bizData={offer:'',name:'',currency:'ZAR',price:''};
+
+function resetBusiness(){
+  for(let i=1;i<=5;i++)document.getElementById('biz'+i).style.display=i===1?'block':'none';
+  document.getElementById('bizProgress').style.width='20%';
+  document.getElementById('bizStep').textContent='1/5';
+}
+function bizPick(el,value){
+  document.querySelectorAll('#biz1 .choice').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  bizData.offer=value;
+}
+function currencyPick(el,value){
+  document.querySelectorAll('#biz3 .choice').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  bizData.currency=value;
+  document.getElementById('currencySymbol').textContent=value==='ZAR'?'R':'N$';
+}
+function bizNext(n){
+  if(n===2&&!bizData.offer){alert('Choose what you want to offer first.');return;}
+  if(n===3){
+    bizData.name=document.getElementById('bizName').value.trim();
+    if(!bizData.name){alert('Give your idea a name first.');return;}
+  }
+  if(n===4&&!bizData.currency){alert('Choose a currency first.');return;}
+  if(n===5){
+    bizData.price=document.getElementById('bizPrice').value;
+    if(!bizData.price||Number(bizData.price)<=0){alert('Add a starter price first.');return;}
+    appData.offer=bizData.offer;
+    appData.name=bizData.name;
+    appData.currency=bizData.currency;
+    appData.price=bizData.price;
+    saveData();
+    document.getElementById('bizTitle').textContent=bizData.name+' is ready! 🎉';
+    document.getElementById('bizSummary').textContent='You chose '+bizData.offer+' with a starter price of '+(bizData.currency==='ZAR'?'R':'N$')+bizData.price+'. Your next goal is to test the idea safely and learn from feedback.';
+  }
+  for(let i=1;i<=5;i++)document.getElementById('biz'+i).style.display=i===n?'block':'none';
+  document.getElementById('bizProgress').style.width=(n*20)+'%';
+  document.getElementById('bizStep').textContent=n+'/5';
+  window.scrollTo(0,0);
+}
+
+let productData={product:'',audience:'',description:''};
+
+function productNext(n){
+  if(n===2){
+    productData.product=document.getElementById('prodOffer').value.trim();
+    if(!productData.product){alert('Tell us what you are offering first.');return;}
+  }
+  if(n===3&&!productData.audience){alert('Choose who your offer is for.');return;}
+  if(n===4){
+    productData.description=document.getElementById('prodDesc').value.trim();
+    if(!productData.description){alert('Write a short description first.');return;}
+    appData.product=productData.product;
+    appData.audience=productData.audience;
+    appData.description=productData.description;
+    saveData();
+    document.getElementById('offerTitle').textContent=productData.product+' is ready! 🎉';
+    document.getElementById('offerAudience').textContent=productData.audience;
+    document.getElementById('offerDescription').textContent=productData.description;
+  }
+  for(let i=1;i<=4;i++)document.getElementById('prod'+i).style.display=i===n?'block':'none';
+  document.getElementById('productProgress').style.width=(n*25)+'%';
+  window.scrollTo(0,0);
+}
+function prodAudience(el,value){
+  document.querySelectorAll('#prod2 .choice').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  productData.audience=value;
+}
+
+function shareApp(){
+  const shareData={
+    title:'Gold Standard — Hobby to Money',
+    text:'Join Gold Standard and start your Hobby-to-Money journey! ⭐',
+    url:location.href
+  };
+  if(navigator.share){
+    navigator.share(shareData).catch(()=>{});
+  }else if(navigator.clipboard){
+    navigator.clipboard.writeText(location.href).then(()=>alert('The app link has been copied. Paste it into Instagram or send it to a Chomie!'));
+  }else{
+    prompt('Copy your app link:',location.href);
+  }
+}
+
+function miniTask(){
+  appData.miniTask=true;
+  saveData();
+  document.getElementById('dashProgress').style.width='70%';
+  document.getElementById('xpText').textContent='450 / 600 XP';
+  alert('Mini Task completed! 🎉 +100 XP');
+}
+
+function completeChallenge(){
+  appData.challenge=true;
+  saveData();
+  document.getElementById('communityStatus').textContent='Challenge completed! 🎉 Keep building one small step at a time.';
+  alert('Challenge completed! 🏆');
+}
+
+function showNotifications(){
+  alert('You are all caught up! ⭐ Keep going with your next small step.');
+}
+function showMenu(){
+  alert('Use the navigation bar below to open Home, Learn, Discover, Community or Profile.');
+}
+
+function updateDashboard(){
+  let progress=55;
+  if(appData.product)progress=80;
+  if(appData.challenge)progress=90;
+  if(appData.miniTask)progress=100;
+  document.getElementById('dashProgress').style.width=progress+'%';
+  document.getElementById('xpText').textContent=(progress===100?'600':progress===90?'550':progress===80?'500':'350')+' / 600 XP';
+}
+
+function updateProfile(){
+  document.getElementById('profileHobby').textContent=appData.hobby||'Not selected yet';
+  document.getElementById('profileBusiness').textContent=appData.name||'Not created yet';
+  document.getElementById('profileOffer').textContent=appData.product||appData.offer||'Not created yet';
+}
+
+function clearProgress(){
+  if(confirm('Reset your Gold Standard progress?')){
+    localStorage.removeItem('goldStandardData');
+    location.reload();
+  }
+}
+
+document.querySelector('#hobbies .secondary').addEventListener('click',startQuiz);
+updateDashboard();
+updateProfile();
+</script>
+</body>
+</html>
